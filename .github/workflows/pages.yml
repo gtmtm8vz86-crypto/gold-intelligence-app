@@ -29,7 +29,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1].trim()).filter(Boolean);
+          const scripts = html.split('<script').slice(1).map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</script>')).trim()).filter(Boolean);
           if (!scripts.length) throw new Error('No inline scripts found');
           let checked = 0;
           for (const script of scripts) {
